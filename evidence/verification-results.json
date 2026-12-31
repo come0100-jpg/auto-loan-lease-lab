@@ -1,0 +1,472 @@
+{
+ "total": 93,
+ "passed": 93,
+ "failed": 0,
+ "results": [
+  {
+   "name": "PMT: PV of 48 payments equals principal (10M @5.5%)",
+   "pass": true,
+   "detail": "got=9999999.999999888 expected=10000000"
+  },
+  {
+   "name": "PMT closed form 10M @5.5%/48",
+   "pass": true,
+   "detail": "got=232564.75227242964 expected=232564.75227242964"
+  },
+  {
+   "name": "Balance after 48 payments is 0",
+   "pass": true,
+   "detail": "got=3.725290298461914e-09 expected=0.0"
+  },
+  {
+   "name": "Balance after 24 payments (10M @5.5%/48)",
+   "pass": true,
+   "detail": "got=5274096.64658134 expected=5274096.64658134"
+  },
+  {
+   "name": "PMT 0% APR = P/n",
+   "pass": true,
+   "detail": "got=50000.0 expected=50000.0"
+  },
+  {
+   "name": "PMT n=0 or P=0 is 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Loan total interest = sum of monthly interest = PMT*n - P",
+   "pass": true,
+   "detail": "got=1163108.1090767465 expected=1163108.1090766229"
+  },
+  {
+   "name": "monthsToClear: annuity of n1 months at payment m clears B1",
+   "pass": true,
+   "detail": "got=15000000.0 expected=15000000.0"
+  },
+  {
+   "name": "monthsToClear 0% = B/payment",
+   "pass": true,
+   "detail": "got=10.0 expected=10.0"
+  },
+  {
+   "name": "monthsToClear payment <= interest is infinite",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Money factor = lease APR / 2400 (6.5% -> 0.0027083)",
+   "pass": true,
+   "detail": "got=0.0027083333333333334 expected=0.0027083333333333334"
+  },
+  {
+   "name": "Lease finance fee = (cap+res)*MF",
+   "pass": true,
+   "detail": "got=127968.75 expected=127968.75"
+  },
+  {
+   "name": "Lease monthly = depreciation + finance fee",
+   "pass": true,
+   "detail": "got=456093.75 expected=456093.75"
+  },
+  {
+   "name": "Lease cap cost (KR) = price - down",
+   "pass": true,
+   "detail": "got=31500000.0 expected=31500000"
+  },
+  {
+   "name": "Lease monthly EN = calculated * (1 + sales tax)",
+   "pass": true,
+   "detail": "got=499373.13176041667 expected=499373.13176041667"
+  },
+  {
+   "name": "Lease monthly KO = calculated (no sales tax)",
+   "pass": true,
+   "detail": "got=456093.75 expected=456093.75"
+  },
+  {
+   "name": "Lease cap cost EN = price + fees + acq fee - down",
+   "pass": true,
+   "detail": "got=31950695.0 expected=31950695"
+  },
+  {
+   "name": "Lease return (EN) is higher than buyout net by the disposition fee",
+   "pass": true,
+   "detail": "got=395.0 expected=395.0"
+  },
+  {
+   "name": "Lease buyout net equals lease return net at fair residual (KR: no disposition fee)",
+   "pass": true,
+   "detail": "got=37357766.07565861 expected=37357766.07565861"
+  },
+  {
+   "name": "Quoted lease payment overrides the calculation",
+   "pass": true,
+   "detail": "got=500000.0 expected=500000.0"
+  },
+  {
+   "name": "Opportunity cost of 1M paid today for 24m at 6% = FV - 1M",
+   "pass": true,
+   "detail": "got=123600.00000000038 expected=123600.00000000016"
+  },
+  {
+   "name": "Opportunity cost is 0 when return rate is 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "net = total + oc - asset (loan)",
+   "pass": true,
+   "detail": "got=39452582.156986654 expected=39452582.156986654"
+  },
+  {
+   "name": "Cash total = price + tax + fees + 48 months running",
+   "pass": true,
+   "detail": "got=46780000.0 expected=46780000.0"
+  },
+  {
+   "name": "Cash acquisition tax 7% of 35M = 2,450,000",
+   "pass": true,
+   "detail": "got=2450000.0 expected=2450000.0"
+  },
+  {
+   "name": "EV preset reduction: 7% of 35M - 1.4M = 1,050,000",
+   "pass": true,
+   "detail": "got=1050000.0 expected=1050000"
+  },
+  {
+   "name": "Tax reduction larger than tax clamps at 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "EN mode ignores tax discount",
+   "pass": true,
+   "detail": "got=2450000.0 expected=2450000.0"
+  },
+  {
+   "name": "Compact 4% of 35M = 1,400,000",
+   "pass": true,
+   "detail": "got=1400000.0 expected=1400000.0"
+  },
+  {
+   "name": "Down larger than total cost: financed = 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "APR 0: loan monthly = financed / n",
+   "pass": true,
+   "detail": "got=716666.6666666666 expected=716666.6666666666"
+  },
+  {
+   "name": "APR 0: loan interest = 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Invalid term falls back to 48",
+   "pass": true,
+   "detail": "got=48 expected=48"
+  },
+  {
+   "name": "Residual 100%: lease = finance fee only",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Residual 0%: buyout asset 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Rental total = 48 * rent (deposit cancels)",
+   "pass": true,
+   "detail": "got=24000000.0 expected=24000000"
+  },
+  {
+   "name": "Rental opportunity cost includes the deposit tie-up (> payments only)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Rent includes insurance & tax: running not added",
+   "pass": true,
+   "detail": "got=24000000.0 expected=24000000"
+  },
+  {
+   "name": "Rent excludes: insurance + tax + maintenance added",
+   "pass": true,
+   "detail": "got=33600000.0 expected=33600000"
+  },
+  {
+   "name": "KR auto tax 1998cc year1 = 519,480",
+   "pass": true,
+   "detail": "got=519480.0 expected=519480.0"
+  },
+  {
+   "name": "KR auto tax 1998cc year2 = same (no reduction yet)",
+   "pass": true,
+   "detail": "got=519480.0 expected=519480.0"
+  },
+  {
+   "name": "KR auto tax 1998cc year3 = -5% (493,510)",
+   "pass": true,
+   "detail": "got=493510.0 expected=493510"
+  },
+  {
+   "name": "KR auto tax 1998cc year12 = -50% (259,740)",
+   "pass": true,
+   "detail": "got=259740.0 expected=259740.0"
+  },
+  {
+   "name": "KR auto tax 1998cc year20 capped at -50%",
+   "pass": true,
+   "detail": "got=259740.0 expected=259740.0"
+  },
+  {
+   "name": "KR auto tax 1000cc = 80*1000*1.3 = 104,000",
+   "pass": true,
+   "detail": "got=104000.0 expected=104000.0"
+  },
+  {
+   "name": "KR auto tax 1600cc = 140*1600*1.3 = 291,200",
+   "pass": true,
+   "detail": "got=291200.0 expected=291200.0"
+  },
+  {
+   "name": "KR auto tax 1601cc = 200*1601*1.3 = 416,260",
+   "pass": true,
+   "detail": "got=416260.0 expected=416260"
+  },
+  {
+   "name": "KR auto tax cc 0 = 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "TCO depreciation: 35M at 18%/11% -> year3 = 22,740,000",
+   "pass": true,
+   "detail": "got=22733270.000000004 expected=22733270.0"
+  },
+  {
+   "name": "TCO depreciation: year5 = 18,012,6xx",
+   "pass": true,
+   "detail": "got=18007023.167000003 expected=18007023.167"
+  },
+  {
+   "name": "TCO year3 net = outlays - value",
+   "pass": true,
+   "detail": "got=22647858.921417717 expected=22647858.921417717"
+  },
+  {
+   "name": "TCO total outlays = upfront + 12*3 payments/running... (year1)",
+   "pass": true,
+   "detail": "got=17419752.973805897 expected=17419752.973805893"
+  },
+  {
+   "name": "TCO KR tax year1 from cc",
+   "pass": true,
+   "detail": "got=519480.0 expected=519480.0"
+  },
+  {
+   "name": "TCO year3 tax total = 519480 + 520000? (year3 reduced 5%)",
+   "pass": true,
+   "detail": "got=1532469.999999999 expected=1532470"
+  },
+  {
+   "name": "TCO cash: upfront = price + tax + fees, no monthly",
+   "pass": true,
+   "detail": "got=37900000.0 expected=37900000.0"
+  },
+  {
+   "name": "TCO cash monthlyPay = 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "TCO zero depreciation & zero running & 0% APR: year5 net = 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "TCO maintenance growth: year3 maint = 600000*1.08^2 * 3? (per-year split check)",
+   "pass": true,
+   "detail": "got=3519960.5759999994 expected=3519960.576000001"
+  },
+  {
+   "name": "Buyout breakeven = contract residual - return cost",
+   "pass": true,
+   "detail": "got=15750000.0 expected=15750000.0"
+  },
+  {
+   "name": "Buyout verdict: market 25.0M > 15.75M -> buyout",
+   "pass": true,
+   "detail": "got='buyout' expected='buyout'"
+  },
+  {
+   "name": "Buyout verdict: low market value -> return",
+   "pass": true,
+   "detail": "got='return' expected='return'"
+  },
+  {
+   "name": "Buyout breakeven (EN, 36m, extra 500k) = res - extra - dispFee",
+   "pass": true,
+   "detail": "got=15249605.0 expected=15249605.0"
+  },
+  {
+   "name": "Buyout market value at 36m uses (1-d2)^(3-1)",
+   "pass": true,
+   "detail": "got=22733270.000000004 expected=22733270.0"
+  },
+  {
+   "name": "Buyout verdict: contract residual equals market -> even",
+   "pass": true,
+   "detail": "got='even' expected='even'"
+  },
+  {
+   "name": "Prepay fee = extra * feeRate (5M * 0.7%)",
+   "pass": true,
+   "detail": "got=35000.0 expected=35000.0"
+  },
+  {
+   "name": "Balance after prepay = 20M - 5M",
+   "pass": true,
+   "detail": "got=15000000.0 expected=15000000.0"
+  },
+  {
+   "name": "Prepay shorten: n1 clears B1 at old payment",
+   "pass": true,
+   "detail": "got=26.429336212581912 expected=26.429336212581912"
+  },
+  {
+   "name": "Prepay shorten: intAfter = m0*n1 - B1",
+   "pass": true,
+   "detail": "got=961152.8205643483 expected=961152.8205643483"
+  },
+  {
+   "name": "Prepay net saving = interest saved - fee",
+   "pass": true,
+   "detail": "got=744896.478538841 expected=744896.478538841"
+  },
+  {
+   "name": "Prepay reduce: new payment = PMT(15M, 5.5%, 36)",
+   "pass": true,
+   "detail": "got=452938.5270646498 expected=452938.5270646498"
+  },
+  {
+   "name": "Prepay reduce: term kept",
+   "pass": true,
+   "detail": "got=36.0 expected=36.0"
+  },
+  {
+   "name": "Prepay reduce: intAfter = m1*n - B1",
+   "pass": true,
+   "detail": "got=1305786.9743273929 expected=1305786.9743273929"
+  },
+  {
+   "name": "Prepay whole balance: n1 = 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Prepay whole balance: intAfter = 0",
+   "pass": true,
+   "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "Prepay whole balance: netSaved = intBefore - fee",
+   "pass": true,
+   "detail": "got=1601049.2991031893 expected=1601049.2991031893"
+  },
+  {
+   "name": "Prepay 0: fee 0 and netSaved 0",
+   "pass": true,
+   "detail": "got=(0.0, 0.0) expected=(0.0, 0.0)"
+  },
+  {
+   "name": "0% loan: interest 0, refinance breakeven None",
+   "pass": true,
+   "detail": "got=(0.0, None) expected=(0.0, None)"
+  },
+  {
+   "name": "Refi monthly saving = m0 - mNew",
+   "pass": true,
+   "detail": "got=10765.543043622747 expected=10765.543043622747"
+  },
+  {
+   "name": "Refi breakeven = ceil(fee / monthly saving)",
+   "pass": true,
+   "detail": "got=75 expected=75"
+  },
+  {
+   "name": "Refi net = gross saved - fee",
+   "pass": true,
+   "detail": "got=-412440.4504295811 expected=-412440.4504295811"
+  },
+  {
+   "name": "Refi same rate: breakeven None",
+   "pass": true,
+   "detail": "got=None expected=None"
+  },
+  {
+   "name": "Refi higher rate: monthly saving < 0 and breakeven None",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Refi tiny saving: breakeven beyond remaining term",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Early termination: remaining 36 months * 720,000 = 25,920,000",
+   "pass": true,
+   "detail": "got=25920000.0 expected=25920000"
+  },
+  {
+   "name": "Early termination penalty = 30% remaining + depreciation",
+   "pass": true,
+   "detail": "got=7776000.0 expected=7776000.0"
+  },
+  {
+   "name": "Exit saving = remaining - penalty",
+   "pass": true,
+   "detail": "got=18144000.0 expected=18144000.0"
+  },
+  {
+   "name": "Elapsed clamped to term: remaining 0",
+   "pass": true,
+   "detail": "got=0 expected=0"
+  },
+  {
+   "name": "Penalty with dep comp and 100% rate",
+   "pass": true,
+   "detail": "got=500000.0 expected=500000.0"
+  },
+  {
+   "name": "Loan payoff fee on same balance = balance * feeRate",
+   "pass": true,
+   "detail": "got=140000.0 expected=140000.0"
+  },
+  {
+   "name": "Default KR: cash net matches model",
+   "pass": true,
+   "detail": "got=38186396.714017116 expected=38186396.714017116"
+  },
+  {
+   "name": "Default KR: lease buyout net equals return net (residual paid = car value)",
+   "pass": true,
+   "detail": "got=37357766.07565861 expected=37357766.07565861"
+  },
+  {
+   "name": "Default KR: winner is one of the four ranked options (cash/loan/leaseReturn/rent)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Live comparison cases generated (23 cases)",
+   "pass": true,
+   "detail": "count=23"
+  }
+ ]
+}

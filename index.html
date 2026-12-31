@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    window.__allErrors = [];
+    window.addEventListener('error', function (e) { window.__allErrors.push(String(e.message || e.error || e)); });
+    window.addEventListener('unhandledrejection', function (e) { window.__allErrors.push('rejection: ' + String(e.reason)); });
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Auto Loan vs. Lease &amp; TCO Lab — Car Loan, Lease, Long-Term Rental &amp; Total Cost of Ownership Calculator</title>
+  <meta name="description" content="Free calculator comparing paying cash, a car loan (installment), a lease and long-term rental — monthly payment, upfront cost, buyout or return total spend, and opportunity cost. Simulate 3- and 5-year total cost of ownership with a depreciation curve, fuel, insurance, vehicle tax and maintenance, find the buyout vs. return breakeven, and check early payoff, refinance breakeven and early-termination penalties. Save scenarios, share a link, export CSV and print a one-page PDF report. Everything runs in your browser.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="auto loan calculator, lease vs buy car, car lease calculator, lease vs loan, long-term rental calculator, car total cost of ownership, TCO calculator, car depreciation calculator, residual value, money factor calculator, lease buyout vs return, early loan payoff calculator, refinance breakeven, early lease termination penalty, acquisition tax, 자동차 할부 계산기, 리스 vs 할부, 장기렌트 비교, 자동차 리스 계산기, 총소유비용 계산기, TCO 계산기, 감가상각 계산기, 잔존가치, 취등록세 계산, 머니팩터, 중도상환 계산기, 대환 손익분기, 리스 중도해지 위약금">
+  <link rel="canonical" href="https://come0100-jpg.github.io/auto-loan-lease-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Auto Loan vs. Lease &amp; TCO Lab">
+  <meta property="og:title" content="Auto Loan vs. Lease &amp; TCO Lab — Car Loan, Lease, Rental &amp; Total Cost of Ownership Calculator">
+  <meta property="og:description" content="Compare cash, loan, lease and long-term rental with opportunity cost, simulate 3- and 5-year total cost of ownership and depreciation, and check early payoff, refinance and early-termination penalties.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/auto-loan-lease-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3a5b'/%3E%3Cpath d='M10 38h44v9a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z' fill='%23fff'/%3E%3Cpath d='M17 38l6-13h18l6 13z' fill='%23fff'/%3E%3Ccircle cx='21' cy='50' r='5.5' fill='%230b2545'/%3E%3Ccircle cx='43' cy='50' r='5.5' fill='%230b2545'/%3E%3Ccircle cx='21' cy='50' r='2' fill='%23d3f5ec'/%3E%3Ccircle cx='43' cy='50' r='2' fill='%23d3f5ec'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Auto Loan &amp; Lease Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20261231b">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Auto Loan vs. Lease & TCO Lab — Car Loan, Lease, Long-Term Rental & Total Cost of Ownership Calculator",
+    "url": "https://come0100-jpg.github.io/auto-loan-lease-lab/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Cash vs. loan vs. lease vs. long-term rental comparison: vehicle price, down payment / deposit, loan APR, lease APR and money factor (APR ÷ 2400), term 24/36/48/60 months, residual value, acquisition tax / sales tax presets (Korea 7% standard, compact 4%, EV reduction 1,400,000 KRW) and registration fees, acquisition and disposition fees, insurance, maintenance, vehicle tax, monthly lease / rent quote, opportunity cost of cash",
+      "3-year and 5-year total cost of ownership (TCO) simulator with first-year and annual depreciation rates, fuel / charging cost, insurance, Korean vehicle tax from engine displacement, growing maintenance cost, cumulative TCO SVG chart and year-by-year table, plus buyout vs. return breakeven price",
+      "Early loan payoff simulator (interest saved, prepayment fee, keep-payment shorten-term or keep-term lower-payment), refinancing breakeven months, and lease / long-term rental early-termination penalty comparison",
+      "Scenario save, compare, share link, CSV copy and one-page print / PDF report",
+      "English and Korean (?lang=ko), KRW / USD display, dark mode, 390px mobile layout, installable offline web app (PWA)"
+    ],
+    "description": "Free calculator comparing cash, car loan, lease and long-term rental with opportunity cost, 3-5 year total cost of ownership and depreciation, buyout vs. return breakeven, early payoff, refinance breakeven and early-termination penalties. All calculations run in your browser.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top" aria-label="Auto Loan vs. Lease &amp; TCO Lab">
+        <span class="brand-mark" aria-hidden="true">🚗</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Auto Loan &amp; Lease Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">Cash · Loan · Lease · TCO</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="cur-toggle" id="cur-toggle" type="button" aria-label="Switch currency">
+          <span id="cur-label">₩ KRW</span>
+        </button>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">한국어</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label" data-i18n="themeDark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker" data-i18n="heroKicker">Cash · Loan · Lease · Long-term rental · Total cost of ownership</p>
+        <h1 class="hero-title" data-i18n="heroTitle">What does the car really cost? Compare cash, loan, lease and long-term rental all the way to the end of the term.</h1>
+        <p class="hero-sub" data-i18n="heroSub">Enter the vehicle price, rates, residual value, taxes and running costs. See the monthly payment, upfront cost, total spend at buyout or return, and the opportunity cost of paying cash — then simulate 3- and 5-year total cost of ownership, the buyout vs. return breakeven, early payoff, refinancing and early-termination penalties. Save scenarios, compare them, and print a one-page report.</p>
+        <ul class="hero-chips">
+          <li data-i18n="heroChip1">Cash vs. loan vs. lease vs. rental · opportunity cost</li>
+          <li data-i18n="heroChip2">3 / 5-year TCO · depreciation curve · buyout breakeven</li>
+          <li data-i18n="heroChip3">Early payoff · refinance breakeven · early-termination penalty</li>
+          <li data-i18n="heroChip4">Scenario comparison · 1-page PDF</li>
+        </ul>
+        <p class="hero-notice"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="heroNotice">For comparison and planning only. Actual quotes, tax rates, fees, residual values and penalties differ by lender, lessor, region and date. Nothing here is a quote, a guarantee, or financial, tax or legal advice.</span></p>
+      </div>
+    </section>
+
+    <nav class="tab-nav-wrap" aria-label="Tool tabs">
+      <div class="container">
+        <div class="tab-nav" role="tablist" aria-label="Choose a tool">
+          <button class="tab-btn active" type="button" role="tab" id="tab-btn-loan-vs-lease" aria-controls="panel-loan-vs-lease" aria-selected="true" data-tab="loan-vs-lease">
+            <span class="tab-no">01</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabLoan">Loan vs. lease</span><span class="tab-sub" data-i18n="tabLoanSub">Cash · loan · lease · rental</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-tco" aria-controls="panel-tco" aria-selected="false" tabindex="-1" data-tab="tco">
+            <span class="tab-no">02</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabTco">3–5 yr TCO</span><span class="tab-sub" data-i18n="tabTcoSub">Depreciation · running cost · buyout</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-prepayment" aria-controls="panel-prepayment" aria-selected="false" tabindex="-1" data-tab="prepayment">
+            <span class="tab-no">03</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabPrep">Payoff &amp; refinance</span><span class="tab-sub" data-i18n="tabPrepSub">Prepay · refinance · early exit</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-report" aria-controls="panel-report" aria-selected="false" tabindex="-1" data-tab="report">
+            <span class="tab-no">04</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabReport">Report &amp; compare</span><span class="tab-sub" data-i18n="tabReportSub">Scenarios · share · CSV · PDF</span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== TAB 1: Loan vs lease ===================== -->
+    <section class="tab-panel active" id="panel-loan-vs-lease" data-panel="loan-vs-lease" role="tabpanel" aria-labelledby="tab-btn-loan-vs-lease">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="lvTitle">Cash vs. loan vs. lease vs. long-term rental</h2>
+          <p class="panel-lead" data-i18n="lvLead">Enter the vehicle price, term, rates, expected residual value, taxes, fees and running costs. The result compares all four ways to pay on the same basis — upfront cost, monthly payment, total paid to the end of the term, the opportunity cost of the cash you put in (at the return you set), the car's value at the end, and the net cost after that value.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="lvInputTitle">Vehicle and finance terms</span></h3>
+            <p class="param-line"><span data-i18n="curLineLabel">Currency (header button)</span> <strong id="lv-cur-tag">₩ KRW</strong> <span data-i18n="curLineNote">— display unit only; no exchange-rate conversion.</span></p>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="lvPriceLabel">Vehicle price</span>
+                <span class="field-suffix"><span class="suffix" id="lv-price-sym">₩</span><input type="number" id="lv-price" inputmode="numeric" min="0" max="100000000000" step="100000" value="35000000"></span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="lvTermLabel">Contract term (months)</span>
+                <select id="lv-term">
+                  <option value="24">24</option>
+                  <option value="36">36</option>
+                  <option value="48" selected>48</option>
+                  <option value="60">60</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="lvResidualLabel">Expected residual value (%)</span>
+                <input type="number" id="lv-residual" inputmode="decimal" min="0" max="100" step="1" value="45">
+                <span class="field-hint" data-i18n="lvResidualHint">Share of the vehicle price the car is worth at the end of the term — also the lease buyout price. A 3-year Korean mid-size car is typically around 55–65%, 5 years around 40–50%.</span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="lvDownLabel">Down payment / deposit</span>
+                <span class="field-suffix"><span class="suffix" id="lv-down-sym">₩</span><input type="number" id="lv-down" inputmode="numeric" min="0" max="100000000" step="100000" value="3500000"></span>
+                <span class="field-hint" data-i18n="lvDownHint">Loan: reduces the amount borrowed. Lease: reduces the cap cost (선수금). Long-term rental: refundable deposit returned at the end.</span>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="lvAprLabel">Loan APR (%)</span>
+                <input type="number" id="lv-apr" inputmode="decimal" min="0" max="30" step="0.1" value="5.5">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="lvLeaseAprLabel">Lease APR (%)</span>
+                <input type="number" id="lv-lease-apr" inputmode="decimal" min="0" max="30" step="0.1" value="6.5">
+              </label>
+            </div>
+
+            <label class="field only-en">
+              <span class="field-label" data-i18n="lvMfLabel">Money factor (APR ÷ 2400)</span>
+              <input type="number" id="lv-mf" inputmode="decimal" min="0" max="0.125" step="0.0001" value="0.0027">
+              <span class="field-hint" data-i18n="lvMfHint">US leases quote a money factor. Editing it sets the lease APR = money factor × 2400; editing the APR updates the money factor.</span>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="lvLeaseMonthlyLabel">Quoted lease payment (monthly)</span>
+                <span class="field-suffix"><span class="suffix" id="lv-lease-monthly-sym">₩</span><input type="number" id="lv-lease-monthly" inputmode="numeric" min="0" max="100000000" step="10000" value="0"></span>
+                <span class="field-hint" data-i18n="lvLeaseMonthlyHint">Leave 0 to calculate the lease payment from depreciation + finance fee. Enter a dealer quote to use it instead.</span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="lvRentLabel">Long-term rental payment (monthly)</span>
+                <span class="field-suffix"><span class="suffix" id="lv-rent-monthly-sym">₩</span><input type="number" id="lv-rent-monthly" inputmode="numeric" min="0" max="100000000" step="10000" value="720000"></span>
+              </label>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="lv-rent-inc" checked>
+              <span data-i18n="lvRentIncLabel">Long-term rental payment includes insurance and annual vehicle tax</span>
+            </label>
+
+            <div class="subhead" data-i18n="lvTaxHead">Taxes, fees and running costs</div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="lvTaxRateLabel">Acquisition tax / sales tax (%)</span>
+                <input type="number" id="lv-tax-rate" inputmode="decimal" min="0" max="30" step="0.1" value="7">
+                <span class="field-hint only-ko" data-i18n="lvTaxRateHintKo">한국 승용차 취득세율은 보통 7%(취득세 + 지방교육세)입니다. 경차 4%, 전기차는 감면 한도 내에서 줄어듭니다.</span>
+                <span class="field-hint only-en" data-i18n="lvTaxRateHintEn">US sales tax varies by state and county. On a lease, sales tax is applied to each monthly payment.</span>
+              </label>
+              <label class="field only-ko">
+                <span class="field-label" data-i18n="lvTaxDiscountLabel">Acquisition tax reduction</span>
+                <span class="field-suffix"><span class="suffix" id="lv-tax-discount-sym">₩</span><input type="number" id="lv-tax-discount" inputmode="numeric" min="0" max="100000000" step="10000" value="0"></span>
+                <span class="field-hint" data-i18n="lvTaxDiscountHint">E.g. an EV reduction (capped at 1,400,000 KRW per vehicle). Check the current rules at purchase.</span>
+              </label>
+            </div>
+
+            <div class="only-ko">
+              <p class="preset-label" data-i18n="lvPresetLabel">Quick tax presets (Korea)</p>
+              <div class="preset-row">
+                <button class="preset-btn" type="button" id="lv-preset-std" data-i18n="lvPresetStd">Passenger car 7%</button>
+                <button class="preset-btn" type="button" id="lv-preset-compact" data-i18n="lvPresetCompact">Compact car 4%</button>
+                <button class="preset-btn" type="button" id="lv-preset-ev" data-i18n="lvPresetEv">EV — 7% with 1,400,000 reduction</button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="lvFeesLabel">Registration &amp; doc fees</span>
+                <span class="field-suffix"><span class="suffix" id="lv-fees-sym">₩</span><input type="number" id="lv-fees" inputmode="numeric" min="0" max="100000000" step="10000" value="450000"></span>
+                <span class="field-hint" data-i18n="lvFeesHint">KR: bond purchase and registration agency costs (excluding acquisition tax). US: title, registration and doc fees.</span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="lvAutoTaxLabel">Annual vehicle tax</span>
+                <span class="field-suffix"><span class="suffix" id="lv-autotax-sym">₩</span><input type="number" id="lv-autotax" inputmode="numeric" min="0" max="100000000" step="10000" value="520000"></span>
+                <span class="field-hint" data-i18n="lvAutoTaxHint">KR: about 520,000 KRW a year for a 2,000cc passenger car (200 KRW/cc + 30% local education tax). Tab 2 can calculate it from displacement.</span>
+              </label>
+            </div>
+
+            <div class="field-row only-en">
+              <label class="field">
+                <span class="field-label" data-i18n="lvAcqFeeLabel">Acquisition fee (lease)</span>
+                <span class="field-suffix"><span class="suffix" id="lv-acq-fee-sym">$</span><input type="number" id="lv-acq-fee" inputmode="numeric" min="0" max="1000000" step="10" value="695"></span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="lvDispFeeLabel">Disposition fee (lease return)</span>
+                <span class="field-suffix"><span class="suffix" id="lv-disp-fee-sym">$</span><input type="number" id="lv-disp-fee" inputmode="numeric" min="0" max="1000000" step="10" value="395"></span>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="lvInsuranceLabel">Insurance (per year)</span>
+                <span class="field-suffix"><span class="suffix" id="lv-insurance-sym">₩</span><input type="number" id="lv-insurance" inputmode="numeric" min="0" max="100000000" step="10000" value="1100000"></span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="lvMaintLabel">Maintenance &amp; wear (per year)</span>
+                <span class="field-suffix"><span class="suffix" id="lv-maint-sym">₩</span><input type="number" id="lv-maint" inputmode="numeric" min="0" max="100000000" step="10000" value="600000"></span>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label" data-i18n="lvReturnLabel">Opportunity return of cash (% a year)</span>
+              <input type="number" id="lv-return" inputmode="decimal" min="0" max="30" step="0.1" value="4">
+              <span class="field-hint" data-i18n="lvReturnHint">What the money you pay (now or monthly) could have earned if kept invested. Each payment's forgone compound growth is added to the cost — the higher this is, the friendlier financing and leasing look.</span>
+            </label>
+
+            <div class="result-actions">
+              <button class="btn" type="button" id="lv-example" data-i18n="exampleBtn">Load example</button>
+            </div>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="lvResultTitle">Lowest net cost option</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="lvOutLabel">Lowest net cost — opportunity cost included</span>
+              <span class="result-total-value" id="lv-out-best">—</span>
+              <span class="result-status" id="lv-out-status">—</span>
+            </div>
+
+            <div class="compare-grid">
+              <div class="compare-cell" id="lv-cell-cash">
+                <p class="compare-head"><span data-i18n="optCash">Cash</span><span class="win-badge" id="lv-win-cash" hidden data-i18n="winBadge">Lowest</span></p>
+                <span class="metric-label" data-i18n="lvCellNetLabel">Net cost (TCO)</span>
+                <span class="metric-value" id="lv-cell-cash-val">—</span>
+                <span class="compare-sub" id="lv-cell-cash-sub">—</span>
+              </div>
+              <div class="compare-cell" id="lv-cell-loan">
+                <p class="compare-head"><span data-i18n="optLoan">Loan (installment)</span><span class="win-badge" id="lv-win-loan" hidden data-i18n="winBadge">Lowest</span></p>
+                <span class="metric-label" data-i18n="lvCellNetLabel">Net cost (TCO)</span>
+                <span class="metric-value" id="lv-cell-loan-val">—</span>
+                <span class="compare-sub" id="lv-cell-loan-sub">—</span>
+              </div>
+              <div class="compare-cell" id="lv-cell-leaseret">
+                <p class="compare-head"><span data-i18n="optLeaseReturn">Lease — return</span><span class="win-badge" id="lv-win-leaseret" hidden data-i18n="winBadge">Lowest</span></p>
+                <span class="metric-label" data-i18n="lvCellNetLabel">Net cost (TCO)</span>
+                <span class="metric-value" id="lv-cell-leaseret-val">—</span>
+                <span class="compare-sub" id="lv-cell-leaseret-sub">—</span>
+              </div>
+              <div class="compare-cell" id="lv-cell-leasebuy">
+                <p class="compare-head"><span data-i18n="optLeaseBuyout">Lease — buyout</span><span class="win-badge" id="lv-win-leasebuy" hidden data-i18n="winBadge">Lowest</span></p>
+                <span class="metric-label" data-i18n="lvCellNetLabel">Net cost (TCO)</span>
+                <span class="metric-value" id="lv-cell-leasebuy-val">—</span>
+                <span class="compare-sub" id="lv-cell-leasebuy-sub">—</span>
+              </div>
+              <div class="compare-cell" id="lv-cell-rent">
+                <p class="compare-head"><span data-i18n="optRent">Long-term rental</span><span class="win-badge" id="lv-win-rent" hidden data-i18n="winBadge">Lowest</span></p>
+                <span class="metric-label" data-i18n="lvCellNetLabel">Net cost (TCO)</span>
+                <span class="metric-value" id="lv-cell-rent-val">—</span>
+                <span class="compare-sub" id="lv-cell-rent-sub">—</span>
+              </div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="lvHlCash">Cash purchase — total outlay</span><span class="highlight-value" id="lv-hl-cash">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="lvHlLoanMonthly">Loan — monthly payment</span><span class="highlight-value" id="lv-hl-loan-monthly">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="lvHlLoanInterest">Loan — total interest</span><span class="highlight-value" id="lv-hl-loan-interest">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="lvHlLeaseMonthly">Lease — monthly payment</span><span class="highlight-value" id="lv-hl-lease-monthly">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="lvHlLeaseReturn">Lease — total outlay if returned</span><span class="highlight-value" id="lv-hl-lease-return">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="lvHlLeaseBuyout">Lease — total outlay if bought out</span><span class="highlight-value" id="lv-hl-lease-buyout">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="lvHlRent">Long-term rental — total outlay</span><span class="highlight-value" id="lv-hl-rent">—</span></div>
+              <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="lvHlBest">Lowest net cost (opportunity cost included)</span><span class="highlight-value" id="lv-hl-best">—</span></div>
+              <p class="highlight-sub" id="lv-hl-sub">—</p>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="lv-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="lvThOption">Option</th>
+                    <th data-i18n="lvThUpfront">Upfront</th>
+                    <th data-i18n="lvThMonthly">Monthly</th>
+                    <th data-i18n="lvThTotal">Total paid</th>
+                    <th data-i18n="lvThOpp">Opportunity cost</th>
+                    <th data-i18n="lvThValue">Car value at end</th>
+                    <th data-i18n="lvThNet">Net cost</th>
+                  </tr>
+                </thead>
+                <tbody id="lv-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="lv-save" data-i18n="saveScenarioBtn">＋ Save as scenario</button>
+              <button class="btn" type="button" id="lv-copy" data-i18n="copyResultBtn">Copy result</button>
+            </div>
+            <p class="result-note" data-i18n="lvResNote">How it is compared: loan = equal monthly installments on (price − down payment + acquisition tax/sales tax + fees). Lease = (cap cost − residual) ÷ term + (cap cost + residual) × money factor, or the quoted payment you enter; in US mode sales tax is added to each lease payment; 한국 모드에서는 취득세·등록비가 리스료에 포함된 것으로 봅니다. Long-term rental = the monthly rent you enter, with the deposit returned at the end. Every option also pays insurance, vehicle tax (unless included in the rent) and maintenance each month. The car you own at the end is credited at the expected residual value. Opportunity cost = each payment × ((1 + return)^(months left ÷ 12) − 1).</p>
+          </div>
+        </div>
+
+        <div class="card chart-card" style="margin-top:18px">
+          <p class="chart-title" data-i18n="lvChartTitle">Cumulative cost by month — cash, loan, lease (return) and rental</p>
+          <p class="chart-sub" data-i18n="lvChartSub">Running costs included (insurance, vehicle tax, maintenance). The car's value at the end is not subtracted here — see the net cost cells above.</p>
+          <div class="chart-wrap" id="lv-chart" role="img" aria-label="Cumulative cost comparison chart"></div>
+          <ul class="chart-legend">
+            <li><span class="legend-swatch l1"></span><span data-i18n="lvLegendCash">Cash</span></li>
+            <li><span class="legend-swatch l2"></span><span data-i18n="lvLegendLoan">Loan</span></li>
+            <li><span class="legend-swatch l3"></span><span data-i18n="lvLegendLease">Lease (return)</span></li>
+            <li><span class="legend-swatch l4"></span><span data-i18n="lvLegendRent">Long-term rental</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: TCO ===================== -->
+    <section class="tab-panel" id="panel-tco" data-panel="tco" role="tabpanel" aria-labelledby="tab-btn-tco" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="tcoTitle">3-year / 5-year total cost of ownership &amp; depreciation simulator</h2>
+          <p class="panel-lead" data-i18n="tcoLead">Ownership cost is more than the sticker price. Enter the depreciation curve, fuel or charging cost, insurance, vehicle tax and maintenance to see cumulative outlays, the car's remaining value and the net cost of ownership year by year — and whether buying out your lease at the end beats returning it.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="tcoInputTitle">Ownership assumptions</span></h3>
+            <p class="param-line"><span data-i18n="curLineLabel">Currency (header button)</span> <strong id="tco-cur-tag">₩ KRW</strong> <span data-i18n="curLineNote">— display unit only; no exchange-rate conversion.</span></p>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="tcoPriceLabel">Vehicle price</span>
+                <span class="field-suffix"><span class="suffix" id="tco-price-sym">₩</span><input type="number" id="tco-price" inputmode="numeric" min="0" max="100000000000" step="100000" value="35000000"></span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="tcoDownLabel">Down payment</span>
+                <span class="field-suffix"><span class="suffix" id="tco-down-sym">₩</span><input type="number" id="tco-down" inputmode="numeric" min="0" max="100000000" step="100000" value="3500000"></span>
+              </label>
+            </div>
+
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="tcoFinanceLabel">How you buy it</legend>
+              <div class="seg">
+                <label><input type="radio" name="tco-fin" value="cash"><span data-i18n="tcoFinCash">Cash</span></label>
+                <label><input type="radio" name="tco-fin" value="loan" checked><span data-i18n="tcoFinLoan">Loan</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="tcoAprLabel">Loan APR (%)</span>
+                <input type="number" id="tco-apr" inputmode="decimal" min="0" max="30" step="0.1" value="5.5">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="tcoTermLabel">Loan term (months)</span>
+                <select id="tco-term">
+                  <option value="24">24</option>
+                  <option value="36">36</option>
+                  <option value="48" selected>48</option>
+                  <option value="60">60</option>
+                </select>
+              </label>
+            </div>
+            <p class="inline-note" data-i18n="tcoTaxNote">Acquisition tax / sales tax and registration fees are taken from tab 1 (vehicle price and tax rate there apply to the purchase).</p>
+
+            <div class="subhead" data-i18n="tcoDepHead">Depreciation curve</div>
+            <p class="preset-label" data-i18n="tcoPresetLabel">Quick presets (first year / each following year)</p>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" id="tco-preset-mid" data-i18n="tcoPresetMid">Mid-size 18% / 11%</button>
+              <button class="preset-btn" type="button" id="tco-preset-large" data-i18n="tcoPresetLarge">Large 20% / 13%</button>
+              <button class="preset-btn" type="button" id="tco-preset-ev" data-i18n="tcoPresetEv">EV 22% / 15%</button>
+              <button class="preset-btn" type="button" id="tco-preset-import" data-i18n="tcoPresetImport">Import 15% / 12%</button>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="tcoD1Label">First-year depreciation (%)</span>
+                <input type="number" id="tco-d1" inputmode="decimal" min="0" max="80" step="0.5" value="18">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="tcoD2Label">Each following year (%)</span>
+                <input type="number" id="tco-d2" inputmode="decimal" min="0" max="60" step="0.5" value="11">
+              </label>
+            </div>
+            <p class="inline-note" data-i18n="tcoDepNote">Car value after year 1 = price × (1 − first-year rate); after year 2 and later = previous value × (1 − annual rate). Example: 35,000,000 at 18% then 11% → year 3 ≈ 22,740,000 (65%), year 5 ≈ 18,013,000 (51%).</p>
+
+            <div class="subhead" data-i18n="tcoRunHead">Running costs per year</div>
+            <label class="field">
+              <span class="field-label" data-i18n="tcoFuelLabel">Fuel / charging cost (per year)</span>
+              <span class="field-suffix"><span class="suffix" id="tco-fuel-sym">₩</span><input type="number" id="tco-fuel" inputmode="numeric" min="0" max="100000000" step="10000" value="2100000"></span>
+              <span class="field-hint" data-i18n="tcoFuelHint">Not sure? The Fuel, EV &amp; Commute Cost Lab calculates annual fuel or charging cost from distance, efficiency and price.</span>
+            </label>
+            <p class="tool-link-box"><span data-i18n="tcoFuelBox">Fuel or EV charging cost not handy?</span> <a href="https://come0100-jpg.github.io/fuel-ev-commute-lab/" target="_blank" rel="noopener" data-tool="fuel-ev">Fuel, EV &amp; Commute Cost Lab ↗</a></p>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="tcoInsuranceLabel">Insurance (per year)</span>
+                <span class="field-suffix"><span class="suffix" id="tco-insurance-sym">₩</span><input type="number" id="tco-insurance" inputmode="numeric" min="0" max="100000000" step="10000" value="1100000"></span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="tcoMaintLabel">Maintenance &amp; wear (year 1)</span>
+                <span class="field-suffix"><span class="suffix" id="tco-maint-sym">₩</span><input type="number" id="tco-maint" inputmode="numeric" min="0" max="100000000" step="10000" value="600000"></span>
+              </label>
+            </div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="tcoMaintGrowthLabel">Maintenance increase per year (%)</span>
+                <input type="number" id="tco-maint-growth" inputmode="decimal" min="0" max="50" step="1" value="8">
+              </label>
+              <label class="field only-en">
+                <span class="field-label" data-i18n="tcoAutoTaxLabel">Vehicle tax / annual fees</span>
+                <span class="field-suffix"><span class="suffix" id="tco-autotax-sym">$</span><input type="number" id="tco-autotax" inputmode="numeric" min="0" max="100000000" step="10" value="300"></span>
+              </label>
+              <label class="field only-ko">
+                <span class="field-label" data-i18n="tcoCcLabel">Engine displacement (cc)</span>
+                <input type="number" id="tco-cc" inputmode="numeric" min="0" max="10000" step="1" value="1998">
+              </label>
+            </div>
+            <div class="only-ko">
+              <label class="check-row">
+                <input type="checkbox" id="tco-tax-auto" checked>
+                <span data-i18n="tcoTaxAutoLabel">Calculate Korean vehicle tax from displacement (80/140/200 KRW per cc + 30% local education tax, −5% a year from year 3 up to −50%)</span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="tcoAutoTaxLabelKo">Annual vehicle tax (year 1)</span>
+                <span class="field-suffix"><span class="suffix" id="tco-autotax-sym2">₩</span><input type="number" id="tco-autotax-ko" inputmode="numeric" min="0" max="100000000" step="1000" value="519480" readonly></span>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label" data-i18n="tcoReturnExtraLabel">Extra return cost at lease end</span>
+              <span class="field-suffix"><span class="suffix" id="tco-return-extra-sym">₩</span><input type="number" id="tco-return-extra" inputmode="numeric" min="0" max="100000000" step="10000" value="0"></span>
+              <span class="field-hint" data-i18n="tcoReturnExtraHint">Expected excess mileage, wear and damage charges when you return a lease (the disposition fee from tab 1 is added automatically). Used for the buyout vs. return breakeven.</span>
+            </label>
+
+            <div class="result-actions">
+              <button class="btn" type="button" id="tco-example" data-i18n="exampleBtn">Load example</button>
+            </div>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="tcoResultTitle">5-year net cost of ownership</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="tcoOutLabel">Net cost of ownership after 5 years (outlays − car value)</span>
+              <span class="result-total-value" id="tco-out-5">—</span>
+              <span class="result-status" id="tco-out-status">—</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="tcoMetric3">3-year net TCO</span><span class="metric-value" id="tco-m-3">—</span><span class="metric-sub" id="tco-m-3-sub">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="tcoMetric5">5-year net TCO</span><span class="metric-value" id="tco-m-5">—</span><span class="metric-sub" id="tco-m-5-sub">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="tcoMetricDep">5-year depreciation</span><span class="metric-value" id="tco-m-dep">—</span><span class="metric-sub" id="tco-m-dep-sub">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="tcoMetricRun">5-year running cost</span><span class="metric-value" id="tco-m-run">—</span><span class="metric-sub" id="tco-m-run-sub">—</span></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="tco-compare-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="tcoThHorizon">Horizon</th>
+                    <th data-i18n="tcoThTotal">Cumulative outlays</th>
+                    <th data-i18n="tcoThValue">Car value</th>
+                    <th data-i18n="tcoThNet">Net TCO</th>
+                    <th data-i18n="tcoThMonthly">Monthly equivalent</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="tcoRow3">3 years</td>
+                    <td id="tco-row3-total">—</td>
+                    <td id="tco-row3-value">—</td>
+                    <td id="tco-row3-net">—</td>
+                    <td id="tco-row3-monthly">—</td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="tcoRow5">5 years</td>
+                    <td id="tco-row5-total">—</td>
+                    <td id="tco-row5-value">—</td>
+                    <td id="tco-row5-net">—</td>
+                    <td id="tco-row5-monthly">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="subhead" data-i18n="tcoBuyoutTitle">Buyout vs. return — breakeven price</div>
+            <p class="inline-note" id="tco-bo-term">—</p>
+            <div class="highlight-box" style="margin-top:8px">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="tcoBoContract">Contract residual (buyout price)</span><span class="highlight-value" id="tco-bo-contract">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="tcoBoMarket">Expected market value at term end</span><span class="highlight-value" id="tco-bo-market">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="tcoBoReturnCost">Return cost (disposition + extra)</span><span class="highlight-value" id="tco-bo-return">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="tcoBoBreakeven">Breakeven market price</span><span class="highlight-value" id="tco-bo-breakeven">—</span></div>
+              <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="tcoBoVerdict">Verdict</span><span class="highlight-value" id="tco-bo-verdict">—</span></div>
+              <p class="highlight-sub" data-i18n="tcoBoNote">Buying out costs the contract residual (plus a buyout fee if any); returning costs the disposition fee and expected wear/mileage charges, after which you would need to buy a similar car at market price to be in the same position. Breakeven market price = contract residual − return costs. If the expected market value is above that, buying out is cheaper.</p>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="tco-save" data-i18n="saveScenarioBtn">＋ Save as scenario</button>
+              <button class="btn" type="button" id="tco-copy" data-i18n="copyResultBtn">Copy result</button>
+            </div>
+            <p class="result-note" data-i18n="tcoResNote">Model: outlays = what you pay for the car (cash at purchase, or down payment plus monthly installments for the loan term) + acquisition tax/sales tax + registration fees + fuel or charging + insurance + vehicle tax + maintenance. Maintenance grows by the annual rate you set. Net TCO for a year = cumulative outlays − car value at that year end. Depreciation is your own assumption, not a forecast of resale value.</p>
+          </div>
+        </div>
+
+        <div class="card chart-card" style="margin-top:18px">
+          <p class="chart-title" data-i18n="tcoChartTitle">Cumulative outlays, car value and net TCO by year</p>
+          <p class="chart-sub" data-i18n="tcoChartSub">Teal area: net TCO (outlays − car value) · gold: cumulative outlays · blue dashed: car value.</p>
+          <div class="chart-wrap" id="tco-chart" role="img" aria-label="Total cost of ownership chart"></div>
+          <ul class="chart-legend">
+            <li><span class="legend-swatch l1"></span><span data-i18n="tcoLegendNet">Net TCO</span></li>
+            <li><span class="legend-swatch l2"></span><span data-i18n="tcoLegendOut">Cumulative outlays</span></li>
+            <li><span class="legend-swatch dash"></span><span data-i18n="tcoLegendValue">Car value</span></li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="tcoTableTitle">Year-by-year total cost of ownership</span></h3>
+          <div class="table-wrap">
+            <table class="data-table" id="tco-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thYear">Year</th>
+                  <th data-i18n="tcoThCarValue">Car value</th>
+                  <th data-i18n="tcoThDep">Depreciation (cum.)</th>
+                  <th data-i18n="tcoThInterest">Interest (cum.)</th>
+                  <th data-i18n="tcoThFuel">Fuel/charging</th>
+                  <th data-i18n="tcoThIns">Insurance</th>
+                  <th data-i18n="tcoThTax">Vehicle tax</th>
+                  <th data-i18n="tcoThMaint">Maintenance</th>
+                  <th data-i18n="tcoThOutlays">Total outlays</th>
+                  <th data-i18n="tcoThNet">Net TCO</th>
+                </tr>
+              </thead>
+              <tbody id="tco-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: Prepayment & refinance ===================== -->
+    <section class="tab-panel" id="panel-prepayment" data-panel="prepayment" role="tabpanel" aria-labelledby="tab-btn-prepayment" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="ppTitle">Early payoff, refinancing &amp; early-termination simulator</h2>
+          <p class="panel-lead" data-i18n="ppLead">Paying a lump sum now saves interest but costs a prepayment fee — see the net saving and the new payment or term. A lower refinance rate only pays off after the breakeven month. And if you are thinking of ending a lease or long-term rental early, compare the penalty with the remaining payments and with a loan payoff fee.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="ppInputTitle">Loan, refinance and contract inputs</span></h3>
+            <p class="param-line"><span data-i18n="curLineLabel">Currency (header button)</span> <strong id="pp-cur-tag">₩ KRW</strong> <span data-i18n="curLineNote">— display unit only; no exchange-rate conversion.</span></p>
+
+            <div class="subhead" data-i18n="ppSubA">Early payoff (prepayment)</div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="ppBalanceLabel">Remaining loan balance</span>
+                <span class="field-suffix"><span class="suffix" id="pp-balance-sym">₩</span><input type="number" id="pp-balance" inputmode="numeric" min="0" max="100000000000" step="100000" value="20000000"></span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ppRateLabel">Current APR (%)</span>
+                <input type="number" id="pp-rate" inputmode="decimal" min="0" max="30" step="0.1" value="5.5">
+              </label>
+            </div>
+            <div class="field-row-3">
+              <label class="field">
+                <span class="field-label" data-i18n="ppRemainLabel">Months remaining</span>
+                <input type="number" id="pp-remain" inputmode="numeric" min="1" max="120" step="1" value="36">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ppFeeRateLabel">Prepayment fee (%)</span>
+                <input type="number" id="pp-fee-rate" inputmode="decimal" min="0" max="10" step="0.05" value="0.7">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ppExtraLabel">Lump sum to pay now</span>
+                <span class="field-suffix"><span class="suffix" id="pp-extra-sym">₩</span><input type="number" id="pp-extra" inputmode="numeric" min="0" max="100000000000" step="100000" value="5000000"></span>
+              </label>
+            </div>
+            <p class="inline-note" data-i18n="ppFeeHint">The prepayment fee is applied to the lump sum you repay (fee = lump sum × rate). Korean banks often charge 0.5–0.8% on the amount repaid early for a fixed period.</p>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="ppModeLabel">After paying early</legend>
+              <div class="seg">
+                <label><input type="radio" name="pp-mode" value="shorten" checked><span data-i18n="ppModeShorten">Keep payment · shorten term</span></label>
+                <label><input type="radio" name="pp-mode" value="reduce"><span data-i18n="ppModeReduce">Keep term · lower payment</span></label>
+              </div>
+            </fieldset>
+
+            <div class="subhead" data-i18n="ppSubB">Refinance to a lower rate</div>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="ppNewRateLabel">New APR (%)</span>
+                <input type="number" id="pp-new-rate" inputmode="decimal" min="0" max="30" step="0.1" value="4.3">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ppNewFeeLabel">Refinance cost</span>
+                <span class="field-suffix"><span class="suffix" id="pp-new-fee-sym">₩</span><input type="number" id="pp-new-fee" inputmode="numeric" min="0" max="100000000" step="10000" value="800000"></span>
+              </label>
+            </div>
+            <p class="inline-note" data-i18n="ppNewFeeHint">Setup, mortgage-registration and admin fees for a new loan. The new loan keeps the same remaining months as the current loan.</p>
+
+            <div class="subhead" data-i18n="ppSubC">Lease / long-term rental early termination</div>
+            <fieldset class="field">
+              <legend class="field-label" data-i18n="ppEtTypeLabel">Contract type</legend>
+              <div class="seg">
+                <label><input type="radio" name="pp-et-type" value="lease" checked><span data-i18n="ppEtLease">Lease</span></label>
+                <label><input type="radio" name="pp-et-type" value="rent"><span data-i18n="ppEtRent">Long-term rental</span></label>
+              </div>
+            </fieldset>
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label" data-i18n="ppEtMonthlyLabel">Monthly lease / rent payment</span>
+                <span class="field-suffix"><span class="suffix" id="pp-et-monthly-sym">₩</span><input type="number" id="pp-et-monthly" inputmode="numeric" min="0" max="100000000" step="10000" value="720000"></span>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ppEtDepLabel">Depreciation compensation</span>
+                <span class="field-suffix"><span class="suffix" id="pp-et-dep-sym">₩</span><input type="number" id="pp-et-dep" inputmode="numeric" min="0" max="100000000" step="10000" value="0"></span>
+              </label>
+            </div>
+            <div class="field-row-3">
+              <label class="field">
+                <span class="field-label" data-i18n="ppEtElapsedLabel">Months elapsed</span>
+                <input type="number" id="pp-et-elapsed" inputmode="numeric" min="0" max="120" step="1" value="12">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ppEtTermLabel">Total contract months</span>
+                <input type="number" id="pp-et-term" inputmode="numeric" min="1" max="120" step="1" value="48">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ppEtPenaltyLabel">Penalty rate (%)</span>
+                <input type="number" id="pp-et-penalty" inputmode="decimal" min="0" max="100" step="1" value="30">
+              </label>
+            </div>
+            <p class="inline-note" data-i18n="ppEtHint">Penalty = remaining payments × penalty rate + depreciation compensation. Actual early-termination charges depend on the contract (remaining payments, depreciation loss, return condition). About 20–40% of remaining payments is a common rule of thumb.</p>
+
+            <div class="result-actions">
+              <button class="btn" type="button" id="pp-example" data-i18n="exampleBtn">Load example</button>
+            </div>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">RESULT</span>
+              <h3 class="result-title" data-i18n="ppResultTitle">Net savings from paying early</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="ppOutLabel">Net savings after the prepayment fee</span>
+              <span class="result-total-value" id="pp-out-net">—</span>
+              <span class="result-status" id="pp-out-status">—</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="ppMetricFee">Prepayment fee</span><span class="metric-value" id="pp-m-fee">—</span><span class="metric-sub" id="pp-m-fee-sub">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="ppMetricSaved">Interest saved</span><span class="metric-value" id="pp-m-saved">—</span><span class="metric-sub" id="pp-m-saved-sub">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="ppMetricNewPay">New monthly payment</span><span class="metric-value" id="pp-m-newpay">—</span><span class="metric-sub" id="pp-m-newpay-sub">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="ppMetricNewTerm">Remaining term</span><span class="metric-value" id="pp-m-newterm">—</span><span class="metric-sub" id="pp-m-newterm-sub">—</span></div>
+            </div>
+
+            <div class="highlight-box">
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlIntBefore">Remaining interest if you do nothing</span><span class="highlight-value" id="pp-hl-int-before">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlIntAfter">Remaining interest after paying early</span><span class="highlight-value" id="pp-hl-int-after">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlNewPay">Monthly payment after paying early</span><span class="highlight-value" id="pp-hl-newpay">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlRefiPay">Monthly payment after refinancing</span><span class="highlight-value" id="pp-hl-refi-pay">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlRefiSave">Monthly saving after refinancing</span><span class="highlight-value" id="pp-hl-refi-save">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlRefiNet">Refinance net gain (interest saved − cost)</span><span class="highlight-value" id="pp-hl-refi-net">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlRefiBe">Refinance breakeven</span><span class="highlight-value" id="pp-hl-refi-be">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlEtRemain">Lease / rental payments left</span><span class="highlight-value" id="pp-hl-et-remain">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlEtPenalty">Early-termination penalty</span><span class="highlight-value" id="pp-hl-et-penalty">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlEtSave">Saved (or extra) by exiting early</span><span class="highlight-value" id="pp-hl-et-save">—</span></div>
+              <div class="highlight-row"><span class="highlight-label" data-i18n="ppHlEtCompare">Loan payoff fee on the same balance</span><span class="highlight-value" id="pp-hl-et-compare">—</span></div>
+              <div class="highlight-row highlight-row-big"><span class="highlight-label" data-i18n="ppHlBest">Net benefit of paying early</span><span class="highlight-value" id="pp-hl-best">—</span></div>
+              <p class="highlight-sub" id="pp-hl-sub">—</p>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" type="button" id="pp-save" data-i18n="saveScenarioBtn">＋ Save as scenario</button>
+              <button class="btn" type="button" id="pp-copy" data-i18n="copyResultBtn">Copy result</button>
+            </div>
+            <p class="result-note" data-i18n="ppResNote">Model: the loan is an equal-payment (annuity) loan. Remaining interest = monthly payment × months remaining − balance. Paying a lump sum reduces the balance by that amount; the fee is lump sum × fee rate. Keep payment: the same payment clears the smaller balance sooner (months = −ln(1 − balance × i ÷ payment) ÷ ln(1 + i)). Keep term: the payment is recalculated on the smaller balance. Refinancing recalculates the payment on the same balance and remaining months at the new rate; breakeven = refinance cost ÷ monthly saving (rounded up).</p>
+            <p class="tool-link-box"><span data-i18n="ppPayLoanBox">Also comparing loan repayment methods or savings rates?</span> <a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener" data-tool="pay-loan">Pay &amp; Loan Lab ↗</a></p>
+          </div>
+        </div>
+
+        <div class="card chart-card" style="margin-top:18px">
+          <p class="chart-title" data-i18n="ppChartTitle">Remaining interest by month — keep, pay early, refinance</p>
+          <p class="chart-sub" data-i18n="ppChartSub">Cumulative interest still to be paid (the prepayment or refinance cost is added at month 0).</p>
+          <div class="chart-wrap" id="pp-chart" role="img" aria-label="Remaining interest comparison chart"></div>
+          <ul class="chart-legend">
+            <li><span class="legend-swatch l1"></span><span data-i18n="ppLegendKeep">Keep as is</span></li>
+            <li><span class="legend-swatch l2"></span><span data-i18n="ppLegendPrepay">Pay early (fee included)</span></li>
+            <li><span class="legend-swatch dash"></span><span data-i18n="ppLegendRefi">Refinance (cost included)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: Report ===================== -->
+    <section class="tab-panel" id="panel-report" data-panel="report" role="tabpanel" aria-labelledby="tab-btn-report" hidden>
+      <div class="container">
+        <div class="print-head print-only">
+          <h1 data-i18n="rpPrintTitle">Auto Loan · Lease · TCO Report</h1>
+          <p><span data-i18n="rpPrintDate">Generated</span>: <span id="rp-date">—</span> · Everyday Smart Living · come0100-jpg.github.io/auto-loan-lease-lab</p>
+        </div>
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="rpTitle">Summary, scenarios &amp; one-page report</h2>
+          <p class="panel-lead" data-i18n="rpLead">This page collects the results of all three calculators. Save different assumptions as scenarios to compare them side by side, copy a share link, copy the summary or CSV, or print a one-page PDF report.</p>
+        </div>
+
+        <div class="card" id="rp-summary">
+          <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="rpSummaryTitle">Current scenario summary</span></h3>
+          <div class="report-block">
+            <h4 data-i18n="rpLvHead">Cash vs. loan vs. lease vs. rental</h4>
+            <dl class="report-kv" id="rp-lv-list"></dl>
+          </div>
+          <div class="report-block">
+            <h4 data-i18n="rpTcoHead">3–5 year total cost of ownership</h4>
+            <dl class="report-kv" id="rp-tco-list"></dl>
+          </div>
+          <div class="report-block">
+            <h4 data-i18n="rpPpHead">Prepayment · refinance · early termination</h4>
+            <dl class="report-kv" id="rp-pp-list"></dl>
+          </div>
+          <p class="legal-note" data-i18n="rpNote">For comparison and planning only. Prices, rates, taxes, fees, residual values and penalties are assumptions you entered — not quotes or guarantees; nothing here is financial, tax or legal advice. All calculations run in your browser and your inputs stay in this device's localStorage.</p>
+          <p class="tool-link-box"><span data-i18n="rpFireBox">Want to see what the money you save by paying less for the car could grow to?</span> <a href="https://come0100-jpg.github.io/compound-fire-lab/" target="_blank" rel="noopener" data-tool="compound-fire">Compound Interest, Dividend &amp; FIRE Lab ↗</a></p>
+        </div>
+
+        <div class="card no-print" id="rp-save-card" style="margin-top:18px">
+          <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="rpSaveTitle">Save this scenario</span></h3>
+          <div class="field-row" style="align-items:end">
+            <label class="field">
+              <span class="field-label" data-i18n="rpNameLabel">Scenario name (optional)</span>
+              <input type="text" id="rp-name" maxlength="50" data-i18n-ph="rpNamePlaceholder" placeholder="e.g. Base case — 35M car, 48 months">
+            </label>
+            <div class="field" style="margin-bottom:14px">
+              <button class="btn btn-primary btn-block" type="button" id="rp-save">＋ <span data-i18n="saveScenarioBtn2">Save current calculations</span></button>
+            </div>
+          </div>
+          <p class="inline-note" data-i18n="rpSaveHint">Up to 8 scenarios are kept in this browser (localStorage). Saving again with the same name replaces it.</p>
+          <div class="saved-list" id="rp-saved-list" style="margin-top:12px"></div>
+          <p class="saved-empty" id="rp-saved-empty" data-i18n="rpEmpty">No saved scenarios yet. Set your numbers in the calculators and press “Save current calculations”, or load a quick example below.</p>
+          <div class="result-actions no-print">
+            <button class="btn btn-sm" type="button" id="rp-example-a" data-i18n="rpExampleA">＋ Example: base case (5.5% loan)</button>
+            <button class="btn btn-sm" type="button" id="rp-example-b" data-i18n="rpExampleB">＋ Example: 0% promo loan</button>
+            <button class="btn btn-sm" type="button" id="rp-example-c" data-i18n="rpExampleC">＋ Example: high rate, long term</button>
+          </div>
+        </div>
+
+        <div class="card report-scenarios" id="rp-compare-card" style="margin-top:18px">
+          <h3 class="card-title"><span class="step-dot">3</span><span data-i18n="rpCompareTitle">Saved scenario comparison</span></h3>
+          <div class="table-wrap">
+            <table class="data-table" id="rp-compare-table">
+              <thead id="rp-compare-head"></thead>
+              <tbody id="rp-compare-body"></tbody>
+            </table>
+          </div>
+          <p class="inline-note" id="rp-compare-empty" data-i18n="rpCompareEmpty">Save at least one scenario to see the comparison table.</p>
+        </div>
+
+        <div class="card no-print" style="margin-top:18px">
+          <h3 class="card-title"><span class="step-dot">4</span><span data-i18n="rpActionsTitle">Share, copy and print</span></h3>
+          <div class="result-actions" style="margin-top:0">
+            <button class="btn" type="button" id="rp-share" data-i18n="rpShareBtn">Copy share link</button>
+            <button class="btn" type="button" id="rp-copy-text" data-i18n="rpCopyTextBtn">Copy summary text</button>
+            <button class="btn" type="button" id="rp-copy-csv" data-i18n="rpCopyCsvBtn">Copy CSV (monthly/yearly data)</button>
+            <button class="btn btn-primary" type="button" id="rp-print" data-i18n="rpPrintBtn">Print / Save as PDF (1 page)</button>
+          </div>
+          <p class="inline-note" data-i18n="rpShareHint">The share link contains your current inputs in the address itself (nothing is uploaded) — anyone who opens it gets the same numbers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no" data-i18n="faqNo">FAQ</p>
+          <h2 class="section-title" data-i18n="faqTitle">How the calculations work</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq1Q">How are cash, loan, lease and long-term rental compared fairly?</summary>
+            <p data-i18n="faq1A">Every option is put on the same cash-flow timeline for the contract term. Outflows include the upfront payment, monthly payments and running costs (insurance, vehicle tax and maintenance, except what the rent includes). The opportunity cost of each payment is payment × ((1 + return)^(months left ÷ 12) − 1) at the annual return you choose — what that money could have earned if kept invested. Options that leave you owning the car (cash, loan, lease buyout) are credited with the car's expected value at the end (price × residual %). Net cost = total paid + opportunity cost − car value at end. The lowest net cost is highlighted, and the lease is also shown as return vs. buyout.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">How is the lease monthly payment calculated? What is a money factor?</summary>
+            <p data-i18n="faq2A">Lease payment = depreciation + finance fee. Depreciation = (cap cost − residual) ÷ term, where cap cost = vehicle price − down payment (plus fees and the acquisition fee in US mode). Finance fee = (cap cost + residual) × money factor, and money factor = lease APR ÷ 2400 (e.g. 6.5% APR = 0.002708, about (cap cost + residual) × 6.5% ÷ 12). If you enter a dealer quote in the “quoted lease payment” field, that payment is used instead. In US mode sales tax is added to each monthly lease payment; in Korean mode acquisition tax and registration are assumed to be included in the lease payment. At the end of the term, returning adds the disposition fee (US), while buying out adds the residual value — and the car then counts as your asset.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">Which taxes and fees are included in Korean and US mode?</summary>
+            <p data-i18n="faq3A">Korean mode (한국어): acquisition tax for a passenger car is 7% (acquisition tax + local education tax), with presets for a compact car (4%) and an EV reduction (7% with a reduction of up to 1,400,000 KRW — check the current cap and period at purchase). Registration costs (bond purchase, agency fees) are added for buying; on a lease they are assumed to be included in the lease payment; on long-term rental, insurance and vehicle tax are included when the toggle is on. Annual vehicle tax is about 520,000 KRW for a 2,000cc car (200 KRW per cc plus a 30% local education tax); the TCO tab can calculate it from displacement with the age reduction (5% a year from year 3, up to 50%). US mode (English): sales tax varies by state; on a purchase it is added to the price, on a lease it is charged on each monthly payment. Acquisition and disposition fees apply to leases.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq4Q">How are TCO, depreciation and the buyout vs. return breakeven calculated?</summary>
+            <p data-i18n="faq4A">Car value after year 1 = price × (1 − first-year depreciation %); each later year multiplies the previous value by (1 − annual depreciation %). Cumulative outlays add up the purchase price (cash) or down payment plus loan installments (loan), acquisition tax, registration fees, fuel or charging, insurance, vehicle tax and maintenance (which grows by the rate you set each year). Net TCO = cumulative outlays − car value at that point. For the buyout vs. return check, the contract residual (price × residual % from tab 1) is the buyout price. Returning costs the disposition fee plus the expected excess mileage and damage you enter. Buying out is compared with returning and buying a similar car at market value: breakeven market price = contract residual − return costs. If the expected market value (from the depreciation curve) is above it, buying out is cheaper.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq5Q">How do early payoff, refinancing breakeven and early-termination penalties work?</summary>
+            <p data-i18n="faq5A">Remaining interest if you do nothing = monthly payment × months remaining − balance. Paying a lump sum now costs a fee (lump sum × fee %). With “keep payment · shorten term”, the same payment clears the smaller balance sooner: months = −ln(1 − balance × i ÷ payment) ÷ ln(1 + i). With “keep term · lower payment”, the payment is recalculated over the remaining months. Net saving = (remaining interest before − after) − fee. Refinancing recalculates the payment on the same balance and months at the new rate; monthly saving = old payment − new payment; breakeven month = refinance cost ÷ monthly saving (rounded up), and the net gain is the interest saved over the remaining term minus the cost. Lease/rental early termination = remaining payments × penalty rate + depreciation compensation; the same screen shows what a loan payoff fee (balance × fee %) would have been, and the difference from the remaining payments.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq6Q">Is my data saved anywhere? Is this financial advice?</summary>
+            <p data-i18n="faq6A">All calculations run inside your browser. Your inputs, saved scenarios, currency, language and theme are kept only in this device's localStorage, and a share link puts your inputs in the URL itself — nothing is uploaded. Only anonymous page views and button-click statistics are collected by Google Analytics (G-DNGVSZ3SN9); the amounts you enter are never sent. This tool is for education and comparison; actual quotes, contract terms, taxes and penalties depend on the lender, lessor, dealer, region and date, and nothing here is financial, tax or legal advice. Related tools: Fuel, EV &amp; Commute Cost Lab for fuel/charging costs, Pay &amp; Loan Lab for loan repayment methods, and Compound Interest, Dividend &amp; FIRE Lab for what the money you save could grow to.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate gear -->
+    <section class="gear-section" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no" data-i18n="gearNo">GEAR</p>
+          <h2 class="section-title" data-i18n="gearTitle">Car care picks for a lower running cost</h2>
+          <p class="section-sub" data-i18n="gearSub">Optional picks from AliExpress that pair with this calculator — a code scanner, a dash cam, a car vacuum, a tire pressure gauge and a trunk organizer.</p>
+        </div>
+        <div class="gear-grid">
+          <a class="gear-card" id="gear-1" data-affiliate="obd2-scanner" href="https://s.click.aliexpress.com/e/_c3XZdsek" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear1Cat">Code scanner</p>
+            <p class="gear-name" data-i18n="gear1Name">LAUNCH CReader529 OBD2 Code Reader — Check-Engine Light &amp; Fault Codes</p>
+            <p class="gear-desc" data-i18n="gear1Desc">Read and clear engine fault codes and check readiness before a repair bill surprises you.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-2" data-affiliate="dash-cam" href="https://s.click.aliexpress.com/e/_c4Uq6gHa" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear2Cat">Dash cam</p>
+            <p class="gear-name" data-i18n="gear2Name">Kowankit HD 1080P Dash Camera — G-Sensor &amp; Loop Recording</p>
+            <p class="gear-desc" data-i18n="gear2Desc">A front camera keeps a record for insurance claims and helps you avoid no-claim surprises.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-3" data-affiliate="car-vacuum" href="https://s.click.aliexpress.com/e/_c3VAYTDA" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear3Cat">Car vacuum</p>
+            <p class="gear-name" data-i18n="gear3Name">29,000Pa Cordless Handheld Car Vacuum — USB Rechargeable</p>
+            <p class="gear-desc" data-i18n="gear3Desc">Keep the interior clean between professional washes — a small upkeep cost that protects resale value.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-4" data-affiliate="tire-gauge" href="https://s.click.aliexpress.com/e/_c3riKwhi" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear4Cat">Tire pressure gauge</p>
+            <p class="gear-name" data-i18n="gear4Name">TG105 Digital Tire Pressure Gauge — LCD, High Precision</p>
+            <p class="gear-desc" data-i18n="gear4Desc">Correct tire pressure saves fuel or battery range and helps tires last longer.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-5" data-affiliate="trunk-organizer" href="https://s.click.aliexpress.com/e/_c4b460mG" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear5Cat">Trunk organizer</p>
+            <p class="gear-name" data-i18n="gear5Name">Oxford Foldable Car Trunk Organizer — 4 Pockets, Adjustable Straps</p>
+            <p class="gear-desc" data-i18n="gear5Desc">Keep emergency kit, cables and shopping bags in one place so the trunk stays tidy for the next residual value check.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+        </div>
+        <p class="disclosure" data-i18n="disclosure">Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you. 고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Auto Loan &amp; Lease Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Auto Loan vs. Lease &amp; TCO Lab — a free car-finance comparison calculator by Everyday Smart Living</span></p>
+        <p class="footer-text footer-text-blog">
+          <a href="https://blog.naver.com/come0100" target="_blank" rel="noopener">네이버 블로그</a> ·
+          <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a> ·
+          <a href="https://www.youtube.com/@EverydaySmartLivingKorea" target="_blank" rel="noopener">YouTube · Everyday Smart Living</a>
+        </p>
+        <p class="footer-text">
+          <a href="./privacy.html" data-i18n="legalPrivacy">Privacy Policy</a> ·
+          <a href="./terms.html" data-i18n="legalTerms">Terms of Use</a> ·
+          <a href="./contact.html" data-i18n="legalContact">Contact</a>
+        </p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, budget trackers, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit">2027 Minimalist Budget &amp; Expense Tracker Kit</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/race-pace-band-training-log" target="_blank" rel="noopener" data-gumroad="race-pace-band-training-log">Race Pace Band &amp; Training Log (PDF)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://www.youtube.com/@EverydaySmartLivingKorea" target="_blank" rel="noopener">YouTube — Everyday Smart Living</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-trip-cost-planner/" target="_blank" rel="noopener">Global Trip Cost &amp; Spot Planner</a></li>
+          <li><a href="https://come0100-jpg.github.io/kr-benefit-calculator/" target="_blank" rel="noopener">KR Benefit &amp; Allowance Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener">Pay &amp; Loan Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/calorie-fasting-lab/" target="_blank" rel="noopener">Daily Calorie, Fasting &amp; Hydration Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/subscription-audit-lab/" target="_blank" rel="noopener">Subscription &amp; Recurring Cost Audit Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/timezone-business-day-lab/" target="_blank" rel="noopener">Global Timezone &amp; Business Day Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/fuel-ev-commute-lab/" target="_blank" rel="noopener">Fuel, EV &amp; Commute Cost Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/rent-vs-buy-lab/" target="_blank" rel="noopener">Rent vs. Buy &amp; Housing Cost Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/air-fryer-oven-lab/" target="_blank" rel="noopener">Air Fryer, Oven &amp; Microwave Converter Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/compound-fire-lab/" target="_blank" rel="noopener">Compound Interest, Dividend &amp; FIRE Lab</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">All calculations run inside your browser and the values you enter are never sent anywhere. Store links go to Gumroad and product links may be AliExpress affiliate links; your inputs are not shared with them. Only anonymous page-view and interaction statistics are collected by Google Analytics (G-DNGVSZ3SN9). Results are educational estimates based on the assumptions you enter — not a quote, not financial, tax or legal advice, and not a guarantee of savings.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Know the whole cost before you sign.</p>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261231b" defer></script>
+</body>
+</html>

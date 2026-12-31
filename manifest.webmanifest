@@ -1,0 +1,39 @@
+{
+  "name": "Auto Loan vs. Lease & TCO Lab — Car Loan, Lease, Rental & Total Cost of Ownership Calculator",
+  "short_name": "Auto Loan & Lease Lab",
+  "description": "Compare cash, loan (installment), lease and long-term rental, simulate 3- and 5-year total cost of ownership and depreciation, and check early payoff, refinance breakeven and early-termination penalties. Works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#0f766e",
+  "background_color": "#fbf9f4",
+  "categories": [
+    "finance",
+    "utilities",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
