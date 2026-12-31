@@ -3,12 +3,12 @@
  * the latest deploy; offline visitors still get the cached tools).
  * External requests (Google Analytics, etc.) pass straight through and are never cached.
  */
-var CACHE_NAME = 'all-v2';
+var CACHE_NAME = 'all-v3';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261231b',
-  './app.js?v=20261231b',
+  './style.css?v=20261231c',
+  './app.js?v=20261231c',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
