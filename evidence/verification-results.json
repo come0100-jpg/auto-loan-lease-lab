@@ -1,6 +1,6 @@
 {
- "total": 93,
- "passed": 93,
+ "total": 96,
+ "passed": 96,
  "failed": 0,
  "results": [
   {
@@ -254,9 +254,19 @@
    "detail": "got=18007023.167000003 expected=18007023.167"
   },
   {
-   "name": "TCO year3 net = outlays - value",
+   "name": "TCO year3 net = depreciation + tax&fees + interest + running",
    "pass": true,
-   "detail": "got=22647858.921417717 expected=22647858.921417717"
+   "detail": "got=31968137.53859811 expected=31968137.53859811"
+  },
+  {
+   "name": "TCO year3 net = outlays + remaining loan balance - value (paid-off view)",
+   "pass": true,
+   "detail": "got=31968137.53859811 expected=31968137.53859814"
+  },
+  {
+   "name": "TCO year5 net = outlays - value (loan finished by year 4)",
+   "pass": true,
+   "detail": "got=45855589.30422401 expected=45855589.30422366"
   },
   {
    "name": "TCO total outlays = upfront + 12*3 payments/running... (year1)",
@@ -284,9 +294,14 @@
    "detail": "got=0.0 expected=0.0"
   },
   {
-   "name": "TCO zero depreciation & zero running & 0% APR: year5 net = 0",
+   "name": "TCO zero depreciation, zero tax/fees, zero running, 0% APR: year5 net = 0",
    "pass": true,
    "detail": "got=0.0 expected=0.0"
+  },
+  {
+   "name": "TCO cash: year1 net never negative (depreciation + tax + running)",
+   "pass": true,
+   "detail": "got=True expected=True"
   },
   {
    "name": "TCO maintenance growth: year3 maint = 600000*1.08^2 * 3? (per-year split check)",

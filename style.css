@@ -294,7 +294,7 @@ select:disabled { opacity: .55; }
 .chart-svg .area-total { fill: color-mix(in srgb, var(--series-1) 26%, transparent); }
 .chart-svg .line-1 { fill: none; stroke: var(--series-1); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .chart-svg .line-2 { fill: none; stroke: var(--series-2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-.chart-svg .line-3 { fill: none; stroke: var(--series-3); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; stroke-linecap: round; }
+.chart-svg .line-3 { fill: none; stroke: var(--series-3); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart-svg .line-1.dashed { stroke-dasharray: 5 4; }
 .chart-svg .line-2.dashed { stroke-dasharray: 5 4; }
 .chart-svg .line-3.dashed { stroke-dasharray: 5 4; }

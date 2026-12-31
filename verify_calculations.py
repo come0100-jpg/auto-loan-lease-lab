@@ -295,7 +295,8 @@ def py_tco(raw, lv_raw, mode="ko"):
             value = price * (1 - d1 / 100.0) * (1 - d2 / 100.0) ** (y - 1)
             rows.append({"year": y, "value": value, "dep": price - value, "interest": cum["interest"],
                          "fuel": cum["fuel"], "ins": cum["ins"], "tax": cum["tax"], "maint": cum["maint"],
-                         "outlays": cum["outlays"], "net": cum["outlays"] - value})
+                         "outlays": cum["outlays"],
+                         "net": (price - value) + acq_tax + lv_fees + cum["interest"] + cum["fuel"] + cum["ins"] + cum["tax"] + cum["maint"]})
 
     ty = lv_term / 12.0
     contract_residual = lv_price * lv_res_pct / 100.0
@@ -531,7 +532,15 @@ def run():
     check_close("TCO depreciation: 35M at 18%/11% -> year3 = 22,740,000",
                 t["y3"]["value"], 35000000 * 0.82 * 0.89 ** 2, 1e-9)
     check_close("TCO depreciation: year5 = 18,012,6xx", t["y5"]["value"], 35000000 * 0.82 * 0.89 ** 4, 1e-9)
-    check_close("TCO year3 net = outlays - value", t["y3"]["net"], t["y3"]["outlays"] - t["y3"]["value"], 1e-9)
+    check_close("TCO year3 net = depreciation + tax&fees + interest + running", t["y3"]["net"],
+                (35000000 - t["y3"]["value"]) + t["acqTax"] + 450000 + t["y3"]["interest"] + t["y3"]["fuel"] + t["y3"]["ins"] + t["y3"]["tax"] + t["y3"]["maint"], 1e-6)
+    bal3 = 0.0
+    _b = t["financed"]; _i = 5.5 / 1200.0; _m = t["monthlyPay"]
+    for _k in range(36):
+        _in = _b * _i; _pr = max(0.0, min(_b, _m - _in)); _b = max(0.0, _b - _pr)
+    bal3 = _b
+    check_close("TCO year3 net = outlays + remaining loan balance - value (paid-off view)", t["y3"]["net"], t["y3"]["outlays"] + bal3 - t["y3"]["value"], 1e-6)
+    check_close("TCO year5 net = outlays - value (loan finished by year 4)", t["y5"]["net"], t["y5"]["outlays"] - t["y5"]["value"], 1e-6)
     check_close("TCO total outlays = upfront + 12*3 payments/running... (year1)",
                 t["rows"][0]["outlays"], t["upfront"] + 12 * (t["monthlyPay"] + 2100000 / 12 + 1100000 / 12 + t["taxYear1"] / 12 + 600000 / 12), 1e-6)
     check_close("TCO KR tax year1 from cc", t["taxYear1"], 519480.0, 1e-9)
@@ -541,7 +550,8 @@ def run():
     check_close("TCO cash: upfront = price + tax + fees, no monthly", tcash["upfront"], 35000000 * 1.07 + 450000, 1e-9)
     check_close("TCO cash monthlyPay = 0", tcash["monthlyPay"], 0.0, 1e-9)
     t0 = py_tco({"apr": 0, "d1": 0, "d2": 0, "maintGrowth": 0, "fuel": 0, "insurance": 0, "maint": 0, "autoTaxAuto": False, "autotax": 0}, {"taxRate": 0, "fees": 0}, "ko")
-    check_close("TCO zero depreciation & zero running & 0% APR: year5 net = 0", t0["y5"]["net"], 0.0, 1e-6)
+    check_close("TCO zero depreciation, zero tax/fees, zero running, 0% APR: year5 net = 0", t0["y5"]["net"], 0.0, 1e-6)
+    check_close("TCO cash: year1 net never negative (depreciation + tax + running)", py_tco({"finance": "cash"}, {}, "ko")["rows"][0]["net"] > 0, True)
     check_close("TCO maintenance growth: year3 maint = 600000*1.08^2 * 3? (per-year split check)",
                 t["y5"]["maint"], 600000 * (1 + 1.08 + 1.08 ** 2 + 1.08 ** 3 + 1.08 ** 4), 1e-6)
     # buyout breakeven

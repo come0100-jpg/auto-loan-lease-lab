@@ -36,7 +36,7 @@
   <meta name="apple-mobile-web-app-title" content="Auto Loan &amp; Lease Lab">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="stylesheet" href="style.css?v=20261231d">
+  <link rel="stylesheet" href="style.css?v=20261231e">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -330,28 +330,32 @@
               <p class="highlight-sub" id="lv-hl-sub">—</p>
             </div>
 
-            <div class="table-wrap">
-              <table class="data-table" id="lv-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="lvThOption">Option</th>
-                    <th data-i18n="lvThUpfront">Upfront</th>
-                    <th data-i18n="lvThMonthly">Monthly</th>
-                    <th data-i18n="lvThTotal">Total paid</th>
-                    <th data-i18n="lvThOpp">Opportunity cost</th>
-                    <th data-i18n="lvThValue">Car value at end</th>
-                    <th data-i18n="lvThNet">Net cost</th>
-                  </tr>
-                </thead>
-                <tbody id="lv-tbody"></tbody>
-              </table>
-            </div>
 
             <div class="result-actions">
               <button class="btn btn-primary" type="button" id="lv-save" data-i18n="saveScenarioBtn">＋ Save as scenario</button>
               <button class="btn" type="button" id="lv-copy" data-i18n="copyResultBtn">Copy result</button>
             </div>
             <p class="result-note" data-i18n="lvResNote">How it is compared: loan = equal monthly installments on (price − down payment + acquisition tax/sales tax + fees). Lease = (cap cost − residual) ÷ term + (cap cost + residual) × money factor, or the quoted payment you enter; in US mode sales tax is added to each lease payment; 한국 모드에서는 취득세·등록비가 리스료에 포함된 것으로 봅니다. Long-term rental = the monthly rent you enter, with the deposit returned at the end. Every option also pays insurance, vehicle tax (unless included in the rent) and maintenance each month. The car you own at the end is credited at the expected residual value. Opportunity cost = each payment × ((1 + return)^(months left ÷ 12) − 1).</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3 class="card-title"><span class="step-dot">2</span><span data-i18n="lvTableTitle">Detailed comparison — upfront, monthly, total paid, opportunity cost, car value and net cost</span></h3>
+          <div class="table-wrap">
+            <table class="data-table" id="lv-table">
+              <thead>
+                <tr>
+                  <th data-i18n="lvThOption">Option</th>
+                  <th data-i18n="lvThUpfront">Upfront</th>
+                  <th data-i18n="lvThMonthly">Monthly</th>
+                  <th data-i18n="lvThTotal">Total paid</th>
+                  <th data-i18n="lvThOpp">Opportunity cost</th>
+                  <th data-i18n="lvThValue">Car value at end</th>
+                  <th data-i18n="lvThNet">Net cost</th>
+                </tr>
+              </thead>
+              <tbody id="lv-tbody"></tbody>
+            </table>
           </div>
         </div>
 
@@ -961,6 +965,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261231d" defer></script>
+  <script src="app.js?v=20261231e" defer></script>
 </body>
 </html>
