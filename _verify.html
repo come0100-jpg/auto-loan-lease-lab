@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>live JS vs Python verification (temp)</title></head>
+<body><pre id="out">running</pre>
+<script src="app.js?v=20261231b"></script>
+<script>
+function getPath(o, path){ return path.split('.').reduce(function(a,k){ return a==null?undefined:a[k]; }, o); }
+function run(){
+  fetch('./evidence/live-compare-inputs.json?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(d){
+    var total=0, pass=0, fails=[], byKind={};
+    d.cases.forEach(function(c){
+      var got;
+      if (c.kind==='lv') got = window.ALLL.computeLoanVsLease(c.inputs, c.mode);
+      else if (c.kind==='tco') got = window.ALLL.computeTco(c.inputs, {mode:c.mode, lv:c.lv});
+      else got = window.ALLL.computePrepayment(c.inputs);
+      byKind[c.kind] = byKind[c.kind] || {total:0, pass:0};
+      Object.keys(c.expected).forEach(function(k){
+        var exp = c.expected[k], act = getPath(got, k);
+        total++; byKind[c.kind].total++;
+        var ok;
+        if (typeof exp === 'string' || exp === null) ok = (act === exp);
+        else ok = (typeof act === 'number' && isFinite(act) && Math.abs(act-exp) <= 1e-6*Math.max(1, Math.abs(exp)));
+        if (ok) { pass++; byKind[c.kind].pass++; } else fails.push(c.kind+' | '+c.name+' | '+k+' | got='+act+' exp='+exp);
+      });
+    });
+    var res = {total: total, pass: pass, fail: fails.length, byKind: byKind, fails: fails.slice(0, 25), errors: (window.__allErrors||[]), sw: !!(navigator.serviceWorker && navigator.serviceWorker.controller), cases: d.cases.length};
+    document.getElementById('out').textContent = 'RESULT ' + JSON.stringify(res);
+  }).catch(function(e){ document.getElementById('out').textContent = 'ERR ' + e; });
+}
+window.addEventListener('load', function(){ setTimeout(run, 500); });
+</script></body></html>
