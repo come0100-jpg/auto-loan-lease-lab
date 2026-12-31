@@ -1,0 +1,18 @@
+{
+  "tool": "temporary _verify.html (deleted after capture, commit 6be26f8)",
+  "url": "https://come0100-jpg.github.io/auto-loan-lease-lab/_verify.html (temporary)",
+  "python": {"checks_total": 96, "checks_passed": 96, "failed": 0},
+  "live_js_vs_python": {
+    "cases": 23,
+    "checks_total": 677,
+    "checks_passed": 677,
+    "failed": 0,
+    "lv": {"total": 344, "passed": 344},
+    "tco": {"total": 162, "passed": 162},
+    "pp": {"total": 171, "passed": 171},
+    "tolerance": "1e-6 relative",
+    "page_errors": 0,
+    "service_worker_controlling": true
+  },
+  "note": "First live run surfaced 35 field-path mismatches (lease.mf and top-level remainPay/penalty/savedByExit not exposed on JS results); fields were exposed in commit cb39229 and the re-run passed 677/677."
+}
