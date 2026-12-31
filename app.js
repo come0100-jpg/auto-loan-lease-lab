@@ -1049,6 +1049,7 @@
       if (el) { el.textContent = sym; }
     }
     var tag = state.cur === 'USD' ? '$ USD' : '₩ KRW';
+    setText('cur-label', tag);
     setText('lv-cur-tag', tag); setText('tco-cur-tag', tag); setText('pp-cur-tag', tag);
   }
 
