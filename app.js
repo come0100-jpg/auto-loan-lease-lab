@@ -770,7 +770,7 @@
       apr: apr, leaseApr: leaseApr, mf: mf, taxRate: taxRate, taxDiscount: taxDiscount,
       acqFee: acqFee, dispFee: dispFee, insurance: insurance, maint: maint, autotax: autotax, runM: runM,
       returnRate: retPct, financed: financed, loanInterest: loanInterest, totalCost: totalCost,
-      lease: { capCost: capCost, dep: dep, finFee: finFee, calcMonthly: calcMonthly, quoted: quoted, monthlyBase: baseMonthly, monthly: leaseMonthly, taxOnLease: mode === 'en' },
+      lease: { capCost: capCost, dep: dep, finFee: finFee, calcMonthly: calcMonthly, quoted: quoted, monthlyBase: baseMonthly, monthly: leaseMonthly, mf: mf, taxOnLease: mode === 'en' },
       options: options, order: order, rank: rank, best: best, second: second, diff: diff, tie: tie,
       cum: { cash: cumOf(outCash), loan: cumOf(outLoan), leaseReturn: cumOf(outLeaseRet), rent: cumOf(outRent) }
     };
@@ -957,6 +957,7 @@
       interestSaved: interestSaved, netSaved: netSaved,
       newRate: newRate, newFee: newFee, mNew: mNew, intNew: intNew, monthlySaving: monthlySaving,
       grossSaved: grossSaved, refiNet: refiNet, be: be, beBeyond: beBeyond,
+      remainPay: remainPay, penalty: penalty, savedByExit: savedByExit,
       et: { type: etType, monthly: etMonthly, term: etTerm, elapsed: etElapsed, remaining: remaining, remainPay: remainPay, penaltyRate: etPenalty, dep: etDep, penalty: penalty, savedByExit: savedByExit },
       loanPayoffFee: loanPayoffFee,
       chart: { keep: keep, prepay: prepay, refi: refi }
