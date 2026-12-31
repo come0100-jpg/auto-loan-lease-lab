@@ -9,9 +9,11 @@ function run(){
     var total=0, pass=0, fails=[], byKind={};
     d.cases.forEach(function(c){
       var got;
-      if (c.kind==='lv') got = window.ALLL.computeLoanVsLease(c.inputs, c.mode);
-      else if (c.kind==='tco') got = window.ALLL.computeTco(c.inputs, {mode:c.mode, lv:c.lv});
-      else got = window.ALLL.computePrepayment(c.inputs);
+      var base = window.ALLL.defaultsFor('KRW');
+      function merge(a, b){ var o = {}; for (var k in a) o[k] = a[k]; for (var k2 in (b||{})) o[k2] = b[k2]; return o; }
+      if (c.kind==='lv') got = window.ALLL.computeLoanVsLease(window.ALLL.normalizeLv(merge(base.lv, c.inputs)), c.mode);
+      else if (c.kind==='tco') got = window.ALLL.computeTco(window.ALLL.normalizeTco(merge(base.tco, c.inputs)), {mode:c.mode, lv: window.ALLL.normalizeLv(merge(base.lv, c.lv))});
+      else got = window.ALLL.computePrepayment(window.ALLL.normalizePp(merge(base.pp, c.inputs)));
       byKind[c.kind] = byKind[c.kind] || {total:0, pass:0};
       Object.keys(c.expected).forEach(function(k){
         var exp = c.expected[k], act = getPath(got, k);

@@ -2130,6 +2130,10 @@
 
   /* Debug / verification hook (pure calculation helpers) */
   window.ALLL = {
+    defaultsFor: defaultsFor,
+    normalizeLv: normalizeLv,
+    normalizeTco: normalizeTco,
+    normalizePp: normalizePp,
     computeLoanVsLease: computeLoanVsLease,
     computeTco: computeTco,
     computePrepayment: computePrepayment,
